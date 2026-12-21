@@ -65,14 +65,25 @@ const About = ({ darkMode }) => {
             data-aos="fade-up"
             data-aos-delay="500"
           >
-            Hey, I’m Radhey Patil 👋 <br/>
-            A Full Stack Developer, Data Analytics Enthusiast, and Salesforce Learner passionate about building modern
-            web applications and transforming data into meaningful insights. I
-            work with React, Node.js, Express.js, MongoDB, MySQL, Python, Power
-            BI, Tableau, and Salesforce to create scalable applications,
-            interactive dashboards, and efficient business solutions.<br /> 
-            Currently seeking opportunities to learn, grow, and build impactful digital
-            experiences 🚀
+            Hey, I’m Radhey Patil 👋 <br />
+            A Full Stack Developer, Data Analytics Enthusiast, and Salesforce
+            Learner passionate about building modern web applications and
+            transforming data into meaningful insights. I work with React,
+            Node.js, Express.js, MongoDB, MySQL, Python, Power BI, Tableau, and
+            Salesforce to create scalable applications, interactive dashboards,
+            and efficient business solutions.
+            <br />
+            <br />
+            Currently, I work as an Operations Associate at Get Me Meetings
+            (merged with Vendisys), where I manage LinkedIn account setup and
+            warm-up using HeyReach and Linked Helper, handle proxy allocation
+            and account health monitoring, and support vendor onboarding and
+            training. I also maintain operational reports in Excel and Google
+            Sheets to identify process improvements.
+            <br />
+            <br />
+            Currently seeking opportunities to learn, grow, and build impactful
+            digital experiences 🚀
           </p>
           <div
             className="flex flex-wrap justify-center
