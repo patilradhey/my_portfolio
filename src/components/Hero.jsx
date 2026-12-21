@@ -1,17 +1,25 @@
 import instagram from "../assets/instagram.png";
 import github from "../assets/github.png";
 import linkedin from "../assets/linkedin.png";
-import CV from "../assets/CV";
-import hero from "../assets/hero.jpeg"
-import hi from "../assets/hii.png"
+import CV from "../assets/CV.pdf"; // ✅ added file extension (match your exact filename)
+import hero from "../assets/hero.jpeg";
+import hi from "../assets/hii.png";
 import { DownloadIcon, Mail } from "lucide-react";
 
 const Hero = ({ darkMode }) => {
   const socialIcons = [
-  { icon: instagram, alt: "Instagram", href: "https://www.instagram.com/radheypatil_18/" },
-  { icon: github, alt: "github", href: "https://github.com/patilradhey" },
-  { icon: linkedin, alt: "linkedin", href: "https://www.linkedin.com/in/radhey-patil/" },
-];
+    {
+      icon: instagram,
+      alt: "Instagram",
+      href: "https://www.instagram.com/radheypatil_18/",
+    },
+    { icon: github, alt: "GitHub", href: "https://github.com/patilradhey" },
+    {
+      icon: linkedin,
+      alt: "LinkedIn",
+      href: "https://www.linkedin.com/in/radhey-patil/",
+    },
+  ];
 
   const darkTheme = {
     textPrimary: "text-white",
@@ -30,12 +38,13 @@ const Hero = ({ darkMode }) => {
   };
 
   const theme = darkMode ? darkTheme : lightTheme;
+
   return (
     <div className="relative overflow-hidden min-h-screen flex flex-col">
       <section
         id="home"
         data-aos="fade-up"
-        data-aos-delta="250"
+        data-aos-delay="250" // ✅ fixed typo (was data-aos-delta)
         className="body-font z-10"
       >
         <div
@@ -43,10 +52,12 @@ const Hero = ({ darkMode }) => {
                 py-12 lg:py-14 flex-col lg:flex-row items-center justify-between
                 lg:mt-14 mt-14"
         >
+          {/* Left column */}
           <div
-            className="lg:1/2 w-full flex flex-col items-center
+            className="lg:w-1/2 w-full flex flex-col items-center
                     lg:items-start text-center lg:text-left mb-12 lg:mb-0"
           >
+            {/* Social icons */}
             <div
               className="flex justify-center lg:justify-start
                         gap-4 sm:gap-6 mb-6 sm:mb-7 w-full"
@@ -56,6 +67,7 @@ const Hero = ({ darkMode }) => {
                   key={index}
                   href={social.href}
                   target="_blank"
+                  rel="noopener noreferrer"
                   data-aos-delay={`${400 + index * 100}`}
                   className="transform hover:scale-110
                                 transition-transform duration-300"
@@ -71,6 +83,7 @@ const Hero = ({ darkMode }) => {
                 </a>
               ))}
             </div>
+
             <h1
               className={`title-font text-3xl sm:text-4xl
                 lg:text-5xl mb-4 font-bold ${theme.textPrimary}`}
@@ -79,11 +92,12 @@ const Hero = ({ darkMode }) => {
             >
               Hi, I'm Radhey
             </h1>
+
             <p
               className={`mb-6 sm:mb-8 leading-relaxed max-w-md
                 sm:max-w-lg ${theme.textSecondary}`}
               data-aos="fade-up"
-              data-aos-dela="600"
+              data-aos-delay="600" // ✅ fixed typo (was data-aos-dela)
             >
               Full Stack Developer & Data Analyst with experience building
               scalable web applications using React.js, Node.js, Express, and
@@ -91,6 +105,7 @@ const Hero = ({ darkMode }) => {
               actionable insights, RESTful APIs, and responsive dashboards that
               drive data-driven decisions.
             </p>
+
             {/* Buttons */}
             <div className="w-full pt-4 sm:pt-6">
               <div
@@ -99,7 +114,11 @@ const Hero = ({ darkMode }) => {
                 data-aos="fade-up"
                 data-aos-delay="700"
               >
-                <a href={CV} download className="w-full sm:w-auto">
+                <a
+                  href={CV}
+                  download="Radhey_Patil_CV.pdf"
+                  className="w-full sm:w-auto"
+                >
                   <button
                     className="w-full sm:w-auto
                         inline-flex items-center justify-center text-white
@@ -108,53 +127,62 @@ const Hero = ({ darkMode }) => {
                         rounded-full text-base sm:text-lg font-semibold transition-all
                         duration-300 transform"
                   >
-                    <DownloadIcon className='w-4 h-4 sm:h-5 sm:w-5 mr-2' />
+                    <DownloadIcon className="w-4 h-4 sm:h-5 sm:w-5 mr-2" />
                     Download CV
                   </button>
                 </a>
-                <a href="#contact" className='w-full sm:w-auto '>
-                    <button className={`w-full sm:w-auto
-                       inline-flex items-center ${theme.buttonSecondary} 
-                       justify-center border-0
+
+                <a href="#contact" className="w-full sm:w-auto">
+                  <button
+                    className={`w-full sm:w-auto
+                       inline-flex items-center ${theme.buttonSecondary}
+                       justify-center
                         py-3 px-6 sm:px-8 hover:shadow-[0_0_40px_rgb(255,165,0,0.7)]
                         rounded-full text-base sm:text-lg font-semibold transition-all
-                        duration-300 transform `}>
-                            <Mail className='w-4 h-4 sm:w-5 sm:h-5 mr-2' />
-                            Contact Me
-
-                    </button>
+                        duration-300 transform`}
+                  >
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                    Contact Me
+                  </button>
                 </a>
               </div>
             </div>
           </div>
-          {/* Image */}
-          <div className='lg:w-1/2 w-full max-w-md lg:max-w-lg mt-8
-          lg:mt-0 flex justify-center'
-          data-aos='fade-left'
-          data-aos-delay='400'
+
+          {/* Right column: image */}
+          <div
+            className="lg:w-1/2 w-full max-w-md lg:max-w-lg mt-8
+          lg:mt-0 flex justify-center"
+            data-aos="fade-left"
+            data-aos-delay="400"
           >
             <div className="relative w-4/5 sm:w-3/4 lg:w-full">
-            <div className='relative overflow-hidden'>
-                <img 
-                src={hero}
-                alt=" Hero Image"
-                className="w-full h-auto object-cover transform
-                hover:scale-105 transition-transform duration-500" />
-
-            </div>
-                <img src={hi} 
-                alt = "Hi Icon" 
-                className='absolute -top-4 sm:top-4 right-6
+              <div className="relative overflow-hidden">
+                <img
+                  src={hero}
+                  alt="Radhey Patil"
+                  className="w-full h-auto object-cover transform
+                hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <img
+                src={hi}
+                alt="Hi icon"
+                className="absolute -top-4 sm:top-4 right-6
                 sm:right-20 w-14 h-14 sm:w-20 sm:h-20 object-contain
-                animate-bounce opacity-90 z-10'/>
+                animate-bounce opacity-90 z-10"
+              />
             </div>
           </div>
         </div>
-        <div className={`absolute -top-20 -left-20 w-40 h-40
+
+        {/* Decorative blur circle */}
+        <div
+          className={`absolute -top-20 -left-20 w-40 h-40
             sm:w-64 sm:h-64 ${theme.decoravtiveCircle} rounded-full
             mix-blend-multiply filter blur-3xl opacity-10
-            animate-pulse delay-1000 hidden sm:block`}>
-        </div>
+            animate-pulse delay-1000 hidden sm:block`}
+        ></div>
       </section>
     </div>
   );
